@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>之佳 · Zhijia — 全域营销操盘手</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --dark2: #1a1a1a;
+    --dark3: #242424;
+    --mid: #333333;
+    --muted: #666666;
+    --subtle: #999999;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --gold: #c9a84c;
+    --gold2: #e8c97a;
+    --gold-dim: rgba(201,168,76,0.12);
+    --gold-glow: rgba(201,168,76,0.06);
+    --white: #f5f0e8;
+    --white2: #d4cfc4;
+    --red-accent: #c94c4c;
+    --font-display: 'Noto Serif SC', serif;
+    --font-mono: 'Space Mono', monospace;
+    --font-body: 'Noto Sans SC', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.08s ease;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 9000;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid transparent;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom-color: var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--subtle);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* Hero */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+  }
+  .hero-left { z-index: 1; }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 8vw, 7rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+    font-size: 0.55em;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    margin-top: 0.5rem;
+  }
+  .hero-tagline {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--subtle);
+    letter-spacing: 0.08em;
+    margin-bottom: 3rem;
+    line-height: 2;
+  }
+  .hero-tagline .sep { color: var(--gold); margin: 0 0.4em; }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 2rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-101%);
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+  .hero-cta:hover { color: var(--black); }
+  .hero-cta:hover::before { transform: translateX(0); }
+  .hero-right {
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .avatar-frame {
+    position: relative;
+    width: 320px;
+    height: 380px;
+  }
+  .avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--dark3);
+    border: 1px solid var(--border2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    position: relative;
+    overflow: hidden;
+  }
+  .avatar-placeholder::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 30px;
+    right: 30px; height: 2px;
+    background: var(--gold);
+  }
+  .avatar-placeholder .avatar-initials {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+  }
+  .avatar-corner {
+    position: absolute;
+    width: 20px; height: 20px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.5;
+  }
+  .avatar-corner.tl { top: -8px; left: -8px; border-width: 1px 0 0 1px; }
+  .avatar-corner.br { bottom: -8px; right: -8px; border-width: 0 1px 1px 0; }
+  .avatar-label {
+    position: absolute;
+    bottom: -2.5rem;
+    left: 0;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+  .scroll-indicator {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* Sections base */
+  section {
+    padding: 7rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  .section-title-en {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-left: auto;
+  }
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* About */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--white2);
+    font-size: 1.05rem;
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .stat-item {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.25rem;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+
+  /* Skills */
+  #skills { border-top: 1px solid var(--border); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .skill-card {
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+    background: var(--dark2);
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .skill-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+  }
+  .skill-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .skill-name-en {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .skill-bar-wrap {
+    margin-top: 1.25rem;
+    height: 2px;
+    background: var(--border);
+    position: relative;
+    overflow: visible;
+  }
+  .skill-bar {
+    height: 100%;
+    background: var(--gold);
+    transition: width 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+    width: 0;
+  }
+
+  /* Experience */
+  #experience { border-top: 1px solid var(--border); }
+  .exp-timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.5rem; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .exp-item {
+    position: relative;
+    padding-bottom: 3.5rem;
+  }
+  .exp-item:last-child { padding-bottom: 0; }
+  .exp-dot {
+    position: absolute;
+    left: -2.6rem;
+    top: 0.4rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--black);
+    border: 1px solid var(--gold);
+    transition: background 0.3s;
+  }
+  .exp-item:hover .exp-dot { background: var(--gold); }
+  .exp-date {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.6rem;
+  }
+  .exp-role {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.25rem;
+  }
+  .exp-company {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.9rem;
+  }
+  .exp-desc {
+    color: var(--white2);
+    font-size: 0.92rem;
+    line-height: 1.85;
+    font-weight: 300;
+  }
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .tag {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--border2);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--subtle);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Projects */
+  #projects { border-top: 1px solid var(--border); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  .project-card {
+    border: 1px solid var(--border);
+    background: var(--dark2);
+    padding: 2rem;
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.5s ease;
+  }
+  .project-card:hover { border-color: var(--border2); }
+  .project-card:hover::after { width: 100%; }
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .project-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .project-title-en {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .project-desc {
+    color: var(--white2);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .project-visual {
+    aspect-ratio: 4/3;
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* Voyage */
+  #voyage { border-top: 1px solid var(--border); }
+  .voyage-intro {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3.5rem;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .voyage-intro-text { color: var(--white2); font-size: 0.95rem; line-height: 1.85; }
+  .voyage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.25rem;
+    border: 1px solid var(--gold);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--gold-glow);
+    align-self: center;
+    justify-self: end;
+  }
+  .voyage-cases {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .voyage-card {
+    border: 1px solid var(--border);
+    background: var(--dark2);
+    padding: 1.75rem;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  .voyage-card:hover { border-color: rgba(201,168,76,0.3); }
+  .voyage-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .voyage-icon {
+    width: 40px; height: 40px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .voyage-type {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .voyage-card-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+  }
+  .voyage-card-desc {
+    color: var(--white2);
+    font-size: 0.87rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .voyage-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+    transition: border-color 0.2s;
+  }
+  .voyage-link:hover { border-bottom-color: var(--gold); }
+
+  /* Contact */
+  #contact { border-top: 1px solid var(--border); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-headline {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .contact-headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .contact-sub {
+    color: var(--white2);
+    font-size: 0.95rem;
+    line-height: 1.85;
+    margin-bottom: 2.5rem;
+  }
+  .contact-email-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--white);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border2);
+    padding-bottom: 1.25rem;
+    transition: color 0.2s;
+  }
+  .contact-email-link:hover { color: var(--gold); }
+  .email-icon {
+    width: 44px; height: 44px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .social-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .social-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    background: var(--dark2);
+  }
+  .social-item:hover { border-color: var(--gold); background: var(--gold-glow); }
+  .social-platform {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-width: 80px;
+  }
+  .social-handle {
+    color: var(--white2);
+    font-size: 0.87rem;
+  }
+  .social-arrow {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 0.9rem;
+    transition: transform 0.2s;
+  }
+  .social-item:hover .social-arrow { transform: translateX(4px); color: var(--gold); }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  .footer-sig {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    opacity: 0.4;
+    font-style: italic;
+  }
+
+  /* Animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.25rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 8rem 1.5rem 4rem; }
+    .hero-right { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #about .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .voyage-cases { grid-template-columns: 1fr; }
+    .voyage-intro { grid-template-columns: 1fr; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Nav -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">之佳</a>
+  <ul class="nav-links">
+    <li><a href="#about">关于我</a></li>
+    <li><a href="#skills">技能</a></li>
+    <li><a href="#experience">经历</a></li>
+    <li><a href="#projects">项目</a></li>
+    <li><a href="#voyage">航海案例</a></li>
+    <li><a href="#contact">联系我</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<div id="hero">
+  <svg class="hero-bg-lines" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="200" x2="800" y2="200" stroke="#c9a84c" stroke-width="0.5"/>
+    <line x1="0" y1="600" x2="800" y2="600" stroke="#c9a84c" stroke-width="0.5"/>
+    <line x1="200" y1="0" x2="200" y2="800" stroke="#c9a84c" stroke-width="0.5"/>
+    <line x1="600" y1="0" x2="600" y2="800" stroke="#c9a84c" stroke-width="0.5"/>
+    <circle cx="400" cy="400" r="200" stroke="#c9a84c" stroke-width="0.5" fill="none"/>
+    <circle cx="400" cy="400" r="350" stroke="#c9a84c" stroke-width="0.5" fill="none"/>
+  </svg>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Marketing Strategist / 市场营销</div>
+    <h1 class="hero-name">
+      之佳
+      <span>Zhijia</span>
+    </h1>
+    <p class="hero-tagline">
+      全域营销操盘手
+      <span class="sep">·</span>
+      流量变现顾问
+      <span class="sep">·</span>
+      个人品牌孵化者
+    </p>
+    <a href="#contact" class="hero-cta">开始合作 — Let's connect →</a>
+  </div>
+
+  <div class="hero-right">
+    <div class="avatar-frame">
+      <div class="avatar-placeholder">
+        <div class="avatar-initials">之</div>
+        <span>头像占位 / Avatar</span>
+      </div>
+      <div class="avatar-corner tl"></div>
+      <div class="avatar-corner br"></div>
+      <div class="avatar-label">// 上传头像替换此处 upload photo</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- About -->
+<section id="about">
+  <div class="section-header fade-in">
+    <span class="section-num">01</span>
+    <h2 class="section-title">关于我</h2>
+    <span class="section-title-en">About</span>
+  </div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>深耕互联网全域市场营销，擅长流量布局、用户增长与转化落地。</p>
+      <p>专注自媒体运营、品牌推广、CPS 渠道变现，拥有全链路营销实战经验。</p>
+      <p>持续拆解爆款逻辑与副业玩法，帮普通人低成本打造个人商业 IP。</p>
+    </div>
+    <div class="about-stats fade-in">
+      <div class="stat-item">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">年营销经验<br>Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">合作品牌<br>Brand Partners</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">9</div>
+        <div class="stat-label">核心技能<br>Core Skills</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">持续成长<br>Continuous Growth</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <span class="section-num">02</span>
+    <h2 class="section-title">技能专长</h2>
+    <span class="section-title-en">Skills</span>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🎯</div>
+      <div class="skill-name">品牌营销策划</div>
+      <div class="skill-name-en">Brand Marketing Strategy</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="92"></div></div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">全域流量运营</div>
+      <div class="skill-name-en">Omni-Channel Traffic Ops</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="95"></div></div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">✍️</div>
+      <div class="skill-name">自媒体内容创作</div>
+      <div class="skill-name-en">Content Creation</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🎬</div>
+      <div class="skill-name">短视频文案策划</div>
+      <div class="skill-name-en">Short Video Copywriting</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📈</div>
+      <div class="skill-name">用户增长裂变</div>
+      <div class="skill-name-en">User Growth & Virality</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">💰</div>
+      <div class="skill-name">CPS 渠道运营</div>
+      <div class="skill-name-en">CPS Channel Management</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="87"></div></div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-name">SEO 优化推广</div>
+      <div class="skill-name-en">SEO Optimization</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="82"></div></div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔒</div>
+      <div class="skill-name">私域流量搭建</div>
+      <div class="skill-name-en">Private Domain Traffic</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="93"></div></div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">营销数据分析</div>
+      <div class="skill-name-en">Marketing Data Analytics</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="80"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <span class="section-num">03</span>
+    <h2 class="section-title">工作经历</h2>
+    <span class="section-title-en">Experience</span>
+  </div>
+  <div class="exp-timeline">
+    <div class="exp-item fade-in">
+      <div class="exp-dot"></div>
+      <div class="exp-date">2023 — 至今 / Present</div>
+      <div class="exp-role">全域营销顾问 · Omni-Channel Marketing Consultant</div>
+      <div class="exp-company">独立顾问 / Freelance</div>
+      <p class="exp-desc">为多家品牌提供全域流量策略咨询，涵盖私域搭建、内容矩阵规划与 CPS 渠道变现体系。帮助客户实现低成本获客与高效转化。</p>
+      <div class="exp-tags">
+        <span class="tag">私域流量</span>
+        <span class="tag">品牌咨询</span>
+        <span class="tag">CPS变现</span>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-dot"></div>
+      <div class="exp-date">2021 — 2023</div>
+      <div class="exp-role">内容营销负责人 · Head of Content Marketing</div>
+      <div class="exp-company">互联网品牌公司 / Internet Brand Company</div>
+      <p class="exp-desc">主导自媒体矩阵搭建与短视频内容策划，统筹多平台内容分发与用户增长策略，负责品牌 SEO 优化与数据分析体系建设。</p>
+      <div class="exp-tags">
+        <span class="tag">内容策划</span>
+        <span class="tag">团队管理</span>
+        <span class="tag">数据分析</span>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-dot"></div>
+      <div class="exp-date">2019 — 2021</div>
+      <div class="exp-role">数字营销专员 · Digital Marketing Specialist</div>
+      <div class="exp-company">数字营销机构 / Digital Marketing Agency</div>
+      <p class="exp-desc">负责多个客户账号的全平台运营，积累了扎实的流量运营与用户增长实战经验，深度参与多个百万级曝光项目。</p>
+      <div class="exp-tags">
+        <span class="tag">平台运营</span>
+        <span class="tag">用户增长</span>
+        <span class="tag">投放策略</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <span class="section-num">04</span>
+    <h2 class="section-title">项目作品集</h2>
+    <span class="section-title-en">Projects</span>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card featured fade-in">
+      <div>
+        <div class="project-num">Project 01 — Featured</div>
+        <h3 class="project-title">私域用户增长体系搭建</h3>
+        <p class="project-title-en">Private Domain Growth System</p>
+        <p class="project-desc">从 0 到 1 为某消费品牌搭建私域流量矩阵，整合微信生态、小程序与社群运营，实现 6 个月内用户规模增长 300%，月均复购率提升至 42%。</p>
+        <div class="exp-tags" style="margin-top:1rem">
+          <span class="tag">私域运营</span><span class="tag">用户增长</span><span class="tag">社群裂变</span><span class="tag">小程序</span>
+        </div>
+      </div>
+      <div class="project-visual">[ 项目截图 / Screenshot ]</div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-num">Project 02</div>
+      <h3 class="project-title">品牌内容矩阵 SEO 项目</h3>
+      <p class="project-title-en">Brand Content SEO Project</p>
+      <p class="project-desc">主导某教育品牌的 SEO 内容矩阵规划，3 个月内实现核心关键词排名前 5，自然流量增长超 200%。</p>
+      <div class="exp-tags" style="margin-top:1rem">
+        <span class="tag">SEO</span><span class="tag">内容策略</span><span class="tag">关键词矩阵</span>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-num">Project 03</div>
+      <h3 class="project-title">短视频爆款账号孵化</h3>
+      <p class="project-title-en">Short Video Account Growth</p>
+      <p class="project-desc">从策划到执行，独立孵化个人 IP 短视频账号，90 天涨粉 5 万，单条视频最高播放量破百万。</p>
+      <div class="exp-tags" style="margin-top:1rem">
+        <span class="tag">短视频</span><span class="tag">IP孵化</span><span class="tag">文案策划</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Voyage -->
+<section id="voyage">
+  <div class="section-header fade-in">
+    <span class="section-num">05</span>
+    <h2 class="section-title">航海案例集</h2>
+    <span class="section-title-en">Voyage Cases</span>
+  </div>
+  <div class="voyage-intro fade-in">
+    <div>
+      <p class="voyage-intro-text">
+        参与「生财有术」官方实战项目的个人案例沉淀——在这个专注副业赚钱的线上社区中，通过真实项目的执行，输出可复用的方法论与变现路径。每个案例包含一篇深度文章与一个实操视频。
+      </p>
+      <p class="voyage-intro-text" style="margin-top:0.75rem; font-size:0.85rem; color: var(--muted);">
+        Cases from the "Shengcai Youshu" official practice projects — a community focused on side income through real-world execution.
+      </p>
+    </div>
+    <div class="voyage-badge">⛵ 生财有术<br>官方实战项目</div>
+  </div>
+  <div class="voyage-cases">
+    <div class="voyage-card fade-in">
+      <div class="voyage-card-header">
+        <div class="voyage-icon">📝</div>
+        <div>
+          <div class="voyage-type">Article Case · 文章案例</div>
+        </div>
+      </div>
+      <h3 class="voyage-card-title">案例标题占位 — 从 0 开始做副业的完整方法论</h3>
+      <p class="voyage-card-desc">深度复盘本次实战项目的完整执行过程，包含选品逻辑、引流策略与变现路径，提炼可复用的方法论框架。</p>
+      <a href="#" class="voyage-link">阅读文章 Read Article →</a>
+    </div>
+    <div class="voyage-card fade-in">
+      <div class="voyage-card-header">
+        <div class="voyage-icon">🎬</div>
+        <div>
+          <div class="voyage-type">Video Case · 视频案例</div>
+        </div>
+      </div>
+      <h3 class="voyage-card-title">案例标题占位 — 实操演示与经验分享视频</h3>
+      <p class="voyage-card-desc">以视频形式呈现项目执行的关键节点，直观展示操作步骤与策略思考，助力更多人快速上手。</p>
+      <a href="#" class="voyage-link">观看视频 Watch Video →</a>
+    </div>
+    <div class="voyage-card fade-in">
+      <div class="voyage-card-header">
+        <div class="voyage-icon">📝</div>
+        <div>
+          <div class="voyage-type">Article Case · 文章案例</div>
+        </div>
+      </div>
+      <h3 class="voyage-card-title">案例标题占位 — 自媒体变现实战复盘</h3>
+      <p class="voyage-card-desc">记录自媒体内容变现的实操过程，分享踩坑经验与成功心得，提供可落地的参考路径。</p>
+      <a href="#" class="voyage-link">阅读文章 Read Article →</a>
+    </div>
+    <div class="voyage-card fade-in">
+      <div class="voyage-card-header">
+        <div class="voyage-icon">🎬</div>
+        <div>
+          <div class="voyage-type">Video Case · 视频案例</div>
+        </div>
+      </div>
+      <h3 class="voyage-card-title">案例标题占位 — 私域流量运营实战视频</h3>
+      <p class="voyage-card-desc">手把手演示私域流量搭建的核心步骤，从工具选择到用户运营策略，全流程拆解展示。</p>
+      <a href="#" class="voyage-link">观看视频 Watch Video →</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <span class="section-num">06</span>
+    <h2 class="section-title">联系我</h2>
+    <span class="section-title-en">Contact</span>
+  </div>
+  <div class="contact-grid">
+    <div class="fade-in">
+      <h3 class="contact-headline">
+        有合作想法？<br><em>Let's talk.</em>
+      </h3>
+      <p class="contact-sub">
+        无论是品牌营销咨询、内容合作还是副业交流，欢迎随时联系。<br>
+        Open to collaboration, consulting, and creative conversations.
+      </p>
+      <a href="mailto:hello@zhijia.com" class="contact-email-link">
+        <div class="email-icon">✉️</div>
+        hello@zhijia.com
+      </a>
+    </div>
+    <div class="fade-in">
+      <div class="social-list">
+        <a href="#" class="social-item">
+          <span class="social-platform">微信</span>
+          <span class="social-handle">@zhijia_mkt（请备注来意）</span>
+          <span class="social-arrow">→</span>
+        </a>
+        <a href="#" class="social-item">
+          <span class="social-platform">微博</span>
+          <span class="social-handle">@之佳营销笔记</span>
+          <span class="social-arrow">→</span>
+        </a>
+        <a href="#" class="social-item">
+          <span class="social-platform">小红书</span>
+          <span class="social-handle">@之佳 · 营销操盘手</span>
+          <span class="social-arrow">→</span>
+        </a>
+        <a href="#" class="social-item">
+          <span class="social-platform">抖音</span>
+          <span class="social-handle">@之佳说营销</span>
+          <span class="social-arrow">→</span>
+        </a>
+        <a href="#" class="social-item">
+          <span class="social-platform">LinkedIn</span>
+          <span class="social-handle">Zhijia — Marketing Strategist</span>
+          <span class="social-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2025 之佳 Zhijia · All rights reserved · Built with intention</span>
+  <span class="footer-sig">之佳</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cursor.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+    rx += (mx - rx - 16) * 0.15;
+    ry += (my - ry - 16) * 0.15;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.style.transform += ' scale(2)');
+    el.addEventListener('mouseleave', () => {});
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Intersection observer for fade-in
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // Skill bars
+  const skillObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-bar').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        skillObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.getElementById('skills') && skillObs.observe(document.getElementById('skills'));
+</script>
+</body>
+</html>
